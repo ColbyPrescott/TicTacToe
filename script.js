@@ -3,6 +3,7 @@ const dom = {
     boardHeader: document.getElementById("boardHeader"),
     boardTable: document.getElementById("boardTable"),
     boardWinLine: document.getElementById("boardWinLine"),
+    boardSnapshots: document.getElementById("boardSnapshots"),
 };
 
 let board;
@@ -116,6 +117,46 @@ function handleTie() {
 
 async function doGameOver() {
     await new Promise(resolve => setTimeout(resolve, 2000));
+    createBoardSnapshot();
     resetGame();
     displayBoard();
+}
+
+async function createBoardSnapshot() {
+    const snapshot = dom.board.cloneNode(true);
+    dom.boardSnapshots.appendChild(snapshot);
+
+    snapshot.style.position = "absolute";
+
+    let x = dom.board.getBoundingClientRect().x / window.innerWidth * 100;
+    let y = dom.board.getBoundingClientRect().y / window.innerHeight * 100;
+    let r = 0;
+    let dx = 150 * (Math.random() + 0.4) * (Math.random() < 0.5 ? -1 : 1);
+    let dy = 150 * (Math.random() + 0.4) * (Math.random() < 0.2 ? -1 : 1);
+    let dr = 30 * (Math.random() * 2 - 1);
+    let drag = 4;
+
+    snapshot.style.left = `${x}%`;
+    snapshot.style.top = `${y}%`;
+    snapshot.style.rotate = `${r}rad`;
+
+    const fps = 60;
+    let lastTime = Date.now() / 1000;
+    while (Math.abs(dx) + Math.abs(dy) + Math.abs(dr) > 0.5) {
+        await new Promise(resolve => setTimeout(resolve, 1000 / fps));
+        const currentTime = Date.now() / 1000;
+        const deltaTime = currentTime - lastTime;
+        lastTime = currentTime;
+
+        dx *= 1 - (drag * deltaTime);
+        dy *= 1 - (drag * deltaTime);
+        dr *= 1 - (drag * deltaTime);
+        x += dx * deltaTime;
+        y += dy * deltaTime;
+        r += dr * deltaTime;
+
+        snapshot.style.left = `${x}%`;
+        snapshot.style.top = `${y}%`;
+        snapshot.style.rotate = `${r}rad`;
+    }
 }
