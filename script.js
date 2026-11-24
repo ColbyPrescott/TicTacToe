@@ -1,6 +1,7 @@
 const dom = {
     boardHeader: document.getElementById("boardHeader"),
     boardTable: document.getElementById("boardTable"),
+    boardWinLine: document.getElementById("boardWinLine"),
 };
 
 let board;
@@ -43,6 +44,9 @@ function displayBoard() {
             cell.disabled = board[x][y] != '';
         }
     }
+
+    dom.boardWinLine.style.display =
+        winner === undefined || winner === true ? "none" : "";
 }
 
 function handleBoardCellClicked(x, y) {
@@ -54,7 +58,11 @@ function handleBoardCellClicked(x, y) {
 
 function handleWin(player, x1, y1, x2, y2) {
     winner = player;
-    console.log(`Player ${player} won! Line (${x1}, ${y1}) to (${x2}, ${y2})`);
+
+    dom.boardWinLine.style.left = `calc(${x1} * (100% / 3) + (100% / 6))`;
+    dom.boardWinLine.style.top = `calc(${y1} * (100% / 3) + (100% / 6))`;
+    dom.boardWinLine.style.rotate = `${Math.atan2(y2 - y1, x2 - x1)}rad`;
+    dom.boardWinLine.style.width = `calc(${Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1))} / 2 * (2 / 3) * 100%)`;
 }
 
 function handleTie() {

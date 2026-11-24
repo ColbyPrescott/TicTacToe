@@ -25,6 +25,8 @@ h1 {
     display: flex;
     flex-direction: column;
     gap: 5px;
+
+    position: relative;
 }
 
 .boardRow {
@@ -53,4 +55,11 @@ h1 {
     background-color: #ccc;
 
     cursor: default;
+}
+
+#boardWinLine {
+    position: absolute;
+    border-top: 4px dashed black;
+    height: 0px;
+    transform-origin: left;
 }
