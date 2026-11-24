@@ -59,7 +59,21 @@ h1 {
 
 #boardWinLine {
     position: absolute;
-    border-top: 4px dashed black;
     height: 0px;
     transform-origin: left;
+}
+
+@keyframes winLine {
+    from {width: 0%;}
+    to {width: 115%;}
+}
+
+#boardWinLine > div {
+    position: absolute;
+    left: -7.5%;
+    top: -2px;
+    height: 4px;
+    background-color: black;
+
+    animation: winLine 0.4s ease forwards;
 }
