@@ -1,4 +1,5 @@
 const dom = {
+    board: document.getElementById("board"),
     boardHeader: document.getElementById("boardHeader"),
     boardTable: document.getElementById("boardTable"),
     boardWinLine: document.getElementById("boardWinLine"),
@@ -56,20 +57,6 @@ function handleBoardCellClicked(x, y) {
     displayBoard();
 }
 
-function handleWin(player, x1, y1, x2, y2) {
-    winner = player;
-
-    dom.boardWinLine.style.left = `calc(${x1} * (100% / 3) + (100% / 6))`;
-    dom.boardWinLine.style.top = `calc(${y1} * (100% / 3) + (100% / 6))`;
-    dom.boardWinLine.style.rotate = `${Math.atan2(y2 - y1, x2 - x1)}rad`;
-    dom.boardWinLine.style.width = `calc(${Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1))} / 2 * (2 / 3) * 100%)`;
-}
-
-function handleTie() {
-    winner = true;
-    console.log("Tie!");
-}
-
 function checkGameOver() {
     const checkWinLine = (startX, startY, dx, dy) => {
         let target = board[startX][startY];
@@ -108,4 +95,27 @@ function checkGameOver() {
 
     if (board.every(col => col.every(cell => cell != '')))
         handleTie();
+}
+
+function handleWin(player, x1, y1, x2, y2) {
+    winner = player;
+
+    dom.boardWinLine.style.left = `calc(${x1} * (100% / 3) + (100% / 6))`;
+    dom.boardWinLine.style.top = `calc(${y1} * (100% / 3) + (100% / 6))`;
+    dom.boardWinLine.style.rotate = `${Math.atan2(y2 - y1, x2 - x1)}rad`;
+    dom.boardWinLine.style.width = `calc(${Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1))} / 2 * (2 / 3) * 100%)`;
+
+    doGameOver();
+}
+
+function handleTie() {
+    winner = true;
+
+    doGameOver();
+}
+
+async function doGameOver() {
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    resetGame();
+    displayBoard();
 }
