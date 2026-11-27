@@ -1,6 +1,7 @@
 body {
     background-color: darkslategray;
     color: white;
+    user-select: none;
 }
 
 h1 {
