@@ -3,6 +3,7 @@ const dom = {
     boardHeader: document.getElementById("boardHeader"),
     boardTable: document.getElementById("boardTable"),
     boardWinLine: document.getElementById("boardWinLine"),
+    boardBlocker: document.getElementById("boardBlocker"),
     boardSnapshots: document.getElementById("boardSnapshots"),
 };
 
@@ -116,10 +117,12 @@ function handleTie() {
 }
 
 async function doGameOver() {
+    dom.boardBlocker.style.display = "block";
     await new Promise(resolve => setTimeout(resolve, 2000));
     createBoardSnapshot();
     resetGame();
     displayBoard();
+    dom.boardBlocker.style.display = "none";
 }
 
 async function createBoardSnapshot() {
@@ -127,6 +130,8 @@ async function createBoardSnapshot() {
     dom.boardSnapshots.appendChild(snapshot);
 
     snapshot.style.position = "absolute";
+    const boardBlocker = snapshot.querySelector(":scope #boardBlocker");
+    boardBlocker.style.backgroundColor = "#00000040";
 
     let x = dom.board.getBoundingClientRect().x / window.innerWidth * 100;
     let y = dom.board.getBoundingClientRect().y / window.innerHeight * 100;
