@@ -136,8 +136,13 @@ async function createBoardSnapshot() {
     let x = dom.board.getBoundingClientRect().x / window.innerWidth * 100;
     let y = dom.board.getBoundingClientRect().y / window.innerHeight * 100;
     let r = 0;
-    let dx = 150 * (Math.random() + 0.4) * (Math.random() < 0.5 ? -1 : 1);
-    let dy = 150 * (Math.random() + 0.4) * (Math.random() < 0.2 ? -1 : 1);
+    const throwDirection = toRadians(
+        winner == 'X' ? lerp(180 - 10, 270 - 40, Math.random()) :
+        winner == 'O' ? lerp(360 + 10, 270 + 40, Math.random()) :
+                        lerp(270 - 20, 270 + 20, Math.random()));
+    const throwSpeed = 90 * Math.random() + 100;
+    let dx = throwSpeed * Math.cos(throwDirection);
+    let dy = -throwSpeed * Math.sin(throwDirection) * 1.5;
     let dr = 30 * (Math.random() * 2 - 1);
     let drag = 4;
 
