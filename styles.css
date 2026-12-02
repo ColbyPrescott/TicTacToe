@@ -119,10 +119,6 @@ h1 {
     border-bottom-right-radius: 10px;
 }
 
-#settingsMenu:hover > div {
-    display: flex;
-}
-
 #settingsMenu > img {
     display: block;
     width: 40px;
@@ -132,10 +128,53 @@ h1 {
 #settingsMenu > div {
     display: none;
 
+    margin-top: 10px;
+
     flex-direction: column;
 }
 
-#settingsMenu > div > div {
+#settingsMenu:hover > div {
+    display: flex;
+}
+
+.toggleSetting {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+input[type="checkbox"] {
+    appearance: none;
+
+    width: 40px;
+    height: 20px;
+    padding: 2px;
+
+    background-color: #172626;
+    border-radius: 1000px;
+
+    transition: 0.1s ease;
+}
+
+input[type="checkbox"]:checked {
+    background-color: #999;
+}
+
+input[type="checkbox"]::after {
+    content: "";
+    display: block;
+    position: relative;
+    left: 0;
+    height: 100%;
+    aspect-ratio: 1;
+
+    background-color: #96ffff;
+    border-radius: 1000px;
+
+    transition: 0.1s ease;
+}
+
+input[type="checkbox"]:checked::after {
+    left: 50%;
 }
