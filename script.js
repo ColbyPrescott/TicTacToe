@@ -5,30 +5,41 @@ const dom = {
     boardWinLine: document.getElementById("boardWinLine"),
     boardBlocker: document.getElementById("boardBlocker"),
     boardSnapshots: document.getElementById("boardSnapshots"),
+    settingsFirstPlayer: document.getElementById("settingsFirstPlayer"),
 };
 
 let board;
 let currentPlayer;
 let winner;
 
+let inGameOverCutscene = false;
+
 function main() {
     resetGame();
     displayBoard();
-    addButtonEventListeners();
+    addEventListeners();
 }
 window.addEventListener("load", main);
 
-function addButtonEventListeners() {
+function addEventListeners() {
     Array.from(dom.boardTable.children).forEach((row, j) => 
         Array.from(row.children).forEach((cell, i) => {
             cell.addEventListener("click", () => handleBoardCellClicked(i, j));
         })
     );
+
+    dom.settingsFirstPlayer.addEventListener("change", () => {
+        if (inGameOverCutscene)
+            return;
+
+        resetGame();
+        displayBoard();
+    });
 }
 
 function resetGame() {
     board = [['', '', ''], ['', '', ''], ['', '', '']];
-    currentPlayer = 'X';
+    currentPlayer = dom.settingsFirstPlayer.checked ? 'O' : 'X';
     winner = undefined;
 }
 
@@ -117,12 +128,14 @@ function handleTie() {
 }
 
 async function doGameOver() {
+    inGameOverCutscene = true;
     dom.boardBlocker.style.display = "block";
     await new Promise(resolve => setTimeout(resolve, 2000));
     createBoardSnapshot();
     resetGame();
     displayBoard();
     dom.boardBlocker.style.display = "none";
+    inGameOverCutscene = false;
 }
 
 async function createBoardSnapshot() {
