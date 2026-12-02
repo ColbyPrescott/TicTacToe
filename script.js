@@ -6,6 +6,7 @@ const dom = {
     boardBlocker: document.getElementById("boardBlocker"),
     boardSnapshots: document.getElementById("boardSnapshots"),
     settingsFirstPlayer: document.getElementById("settingsFirstPlayer"),
+    settingsSinglePlayer: document.getElementById("settingsSinglePlayer"),
 };
 
 let board;
@@ -35,12 +36,23 @@ function addEventListeners() {
         resetGame();
         displayBoard();
     });
+
+    dom.settingsSinglePlayer.addEventListener("change", () => {
+        if (inGameOverCutscene)
+            return;
+
+        if (dom.settingsSinglePlayer.checked && currentPlayer == 'O')
+            doComputerTurn();
+    });
 }
 
 function resetGame() {
     board = [['', '', ''], ['', '', ''], ['', '', '']];
     currentPlayer = dom.settingsFirstPlayer.checked ? 'O' : 'X';
     winner = undefined;
+
+    if (dom.settingsSinglePlayer.checked && currentPlayer == 'O')
+        doComputerTurn();
 }
 
 function displayBoard() {
@@ -66,8 +78,25 @@ function displayBoard() {
 function handleBoardCellClicked(x, y) {
     board[x][y] = currentPlayer;
     currentPlayer = currentPlayer == 'X' ? 'O' : 'X';
-    checkGameOver();
+
+    if (!checkGameOver() && dom.settingsSinglePlayer.checked && currentPlayer == 'O')
+        doComputerTurn();
+
     displayBoard();
+}
+
+function doComputerTurn() {
+    let possibleMoves = [];
+    for (let x = 0; x < board.length; x++)
+        for (let y = 0; y < board[x].length; y++)
+            if(board[x][y] == '')
+                possibleMoves.push({x: x, y: y});
+
+    if (possibleMoves.length == 0)
+        return;
+
+    const move = possibleMoves[Math.floor(Math.random() * possibleMoves.length)];
+    handleBoardCellClicked(move.x, move.y);
 }
 
 function checkGameOver() {
@@ -95,19 +124,23 @@ function checkGameOver() {
 
     for (let x = 0; x < board.length; x++)
         if (checkWinLine(x, 0, 0, 1))
-            return;
+            return true;
 
     for (let y = 0; y < board[0].length; y++)
         if (checkWinLine(0, y, 1, 0))
-            return;
+            return true;
 
     if (checkWinLine(0, 0, 1, 1))
-        return;
+        return true;
     if (checkWinLine(board.length - 1, 0, -1, 1))
-        return;
+        return true;
 
-    if (board.every(col => col.every(cell => cell != '')))
+    if (board.every(col => col.every(cell => cell != ''))) {
         handleTie();
+        return true;
+    }
+
+    return false;
 }
 
 function handleWin(player, x1, y1, x2, y2) {
