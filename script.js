@@ -7,6 +7,7 @@ const dom = {
     boardSnapshots: document.getElementById("boardSnapshots"),
     settingsFirstPlayer: document.getElementById("settingsFirstPlayer"),
     settingsSinglePlayer: document.getElementById("settingsSinglePlayer"),
+    scoreText: document.getElementById("scoreText"),
 };
 
 let board;
@@ -14,6 +15,12 @@ let currentPlayer;
 let winner;
 
 let inGameOverCutscene = false;
+
+let totalWins = {
+    X: 0,
+    O: 0,
+    tie: 0
+};
 
 function main() {
     resetGame();
@@ -73,6 +80,10 @@ function displayBoard() {
 
     dom.boardWinLine.style.display =
         winner === undefined || winner === true ? "none" : "";
+}
+
+function displayScoreText() {
+    dom.scoreText.innerText = `${totalWins.X} : ${totalWins.tie} : ${totalWins.O}`;
 }
 
 function handleBoardCellClicked(x, y) {
@@ -145,6 +156,7 @@ function checkGameOver() {
 
 function handleWin(player, x1, y1, x2, y2) {
     winner = player;
+    totalWins[player]++;
 
     dom.boardWinLine.style.left = `calc(${x1} * (100% / 3) + (100% / 6))`;
     dom.boardWinLine.style.top = `calc(${y1} * (100% / 3) + (100% / 6))`;
@@ -156,6 +168,7 @@ function handleWin(player, x1, y1, x2, y2) {
 
 function handleTie() {
     winner = true;
+    totalWins.tie++;
 
     doGameOver();
 }
@@ -163,6 +176,7 @@ function handleTie() {
 async function doGameOver() {
     inGameOverCutscene = true;
     dom.boardBlocker.style.display = "block";
+    displayScoreText();
     await new Promise(resolve => setTimeout(resolve, 2000));
     createBoardSnapshot();
     resetGame();
